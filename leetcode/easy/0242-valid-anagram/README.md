@@ -8,8 +8,6 @@ Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `f
 
  
 
-Original
-C++
  **Example 1:** 
 
  **Input:**  s = "anagram", t = "nagaram"
@@ -36,15 +34,17 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 70.02%)  
-**Memory:** 9.6 MB (beats 66.49%)  
-**Submitted:** 2026-11-30T15:08:44.723Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 9.8 MB (beats 38.96%)  
+**Submitted:** 2026-11-30T15:56:17.049Z  
 
 ```cpp
 class Solution {
 public:
     bool isAnagram(string s, string t) {
         int count[26]={0};  
+        if(s.size()!=t.size())
+        return false;
 
         
         for(int i=0;i<s.length();i++){
