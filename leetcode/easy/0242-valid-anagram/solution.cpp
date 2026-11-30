@@ -2,6 +2,8 @@ class Solution {
 public:
     bool isAnagram(string s, string t) {
         int count[26]={0};  
+        if(s.size()!=t.size())
+        return false;
 
         
         for(int i=0;i<s.length();i++){
