@@ -86,3 +86,7 @@ int integerReplacement(long long n) {
 ---
 
 [View on LeetCode](https://leetcode.com/problems/integer-replacement/)
+
+
+[[Greedy Algorithm]]
+[[Bit Manipulation]]
