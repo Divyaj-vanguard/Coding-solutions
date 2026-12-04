@@ -8,4 +8,9 @@
 #### Time Complexity:
 O(n) + O(n) +O(26) = O(2n+26) ->O(n)
 
+#### Space Complexity: 
+O(1) 
+
+Since size of array is fixed no matter how many words go in.
+
 
