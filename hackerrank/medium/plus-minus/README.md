@@ -1,4 +1,4 @@
-# Diagonal Difference
+# Plus Minus
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -43,7 +43,7 @@ $-100 \le arr[i] \le 100$
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T21:22:33.286Z  
+**Submitted:** 2026-12-05T21:43:50.842Z  
 
 ```cpp
 #include <bits/stdc++.h>
@@ -55,60 +55,50 @@ string rtrim(const string &);
 vector<string> split(const string &);
 
 /*
- * Complete the 'diagonalDifference' function below.
+ * Complete the 'plusMinus' function below.
  *
- * The function is expected to return an INTEGER.
- * The function accepts 2D_INTEGER_ARRAY arr as parameter.
+ * The function accepts INTEGER_ARRAY arr as parameter.
  */
 
-int diagonalDifference(vector<vector<int>> arr) {
-    int left=0, right=0;
-for(int i=0;i<arr.size();i++){
-    for(int j=0;j<arr.size();j++){
-        if(i==j){
-            left+=arr[i][j];
-        }
-        if(i+j==arr.size()-1){
-            right+=arr[i][j];
-        }
-        
+void plusMinus(vector<int> arr) {
+    double pos=0, neg=0, zer=0;
+    int n=arr.size();
+    for(int i=0;i<n;i++){
+        if(arr[i]>0)
+        pos++;
+        else if(arr[i]<0)
+        neg++;
+        else
+        zer++;
     }
-  
-}
-  return abs(left-right);
+    double a=pos/n;
+    
+    printf("%f\n", a);
+    printf("%f\n", neg/n);
+    printf("%f", zer/n);
 }
 
 int main()
 {
-    ofstream fout(getenv("OUTPUT_PATH"));
-
     string n_temp;
     getline(cin, n_temp);
 
     int n = stoi(ltrim(rtrim(n_temp)));
 
-    vector<vector<int>> arr(n);
+    string arr_temp_temp;
+    getline(cin, arr_temp_temp);
+
+    vector<string> arr_temp = split(rtrim(arr_temp_temp));
+
+    vector<int> arr(n);
 
     for (int i = 0; i < n; i++) {
-        arr[i].resize(n);
+        int arr_item = stoi(arr_temp[i]);
 
-        string arr_row_temp_temp;
-        getline(cin, arr_row_temp_temp);
-
-        vector<string> arr_row_temp = split(rtrim(arr_row_temp_temp));
-
-        for (int j = 0; j < n; j++) {
-            int arr_row_item = stoi(arr_row_temp[j]);
-
-            arr[i][j] = arr_row_item;
-        }
+        arr[i] = arr_item;
     }
 
-    int result = diagonalDifference(arr);
-
-    fout << result << "\n";
-
-    fout.close();
+    plusMinus(arr);
 
     return 0;
 }
