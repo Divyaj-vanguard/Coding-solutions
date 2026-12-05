@@ -1,4 +1,4 @@
-# Simple Array Sum
+# Compare the Triplets
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -60,188 +60,133 @@ The second line contains <em>3</em> space-separated integers, <em>b[0]</em>, <em
 
 ## Solution
 
-**Language:** C  
+**Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T20:39:47.312Z  
+**Submitted:** 2026-12-05T20:51:50.266Z  
 
-```c
-#include <assert.h>
-#include <ctype.h>
-#include <limits.h>
-#include <math.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+```cpp
+#include <bits/stdc++.h>
 
-char* readline();
-char* ltrim(char*);
-char* rtrim(char*);
-char** split_string(char*);
+using namespace std;
 
-int parse_int(char*);
+string ltrim(const string &);
+string rtrim(const string &);
+vector<string> split(const string &);
 
 /*
- * Complete the 'simpleArraySum' function below.
+ * Complete the 'compareTriplets' function below.
  *
- * The function is expected to return an INTEGER.
- * The function accepts INTEGER_ARRAY ar as parameter.
+ * The function is expected to return an INTEGER_ARRAY.
+ * The function accepts following parameters:
+ *  1. INTEGER_ARRAY a
+ *  2. INTEGER_ARRAY b
  */
 
-int simpleArraySum(int ar_count, int* ar) {
-    int sum=0;
-for (int i=0;i<ar_count;i++){
-    sum+=ar[i];
+vector<int> compareTriplets(vector<int> a, vector<int> b) {
+    int c=0,d=0;
+    vector<int> res;
+for(auto i=0;i<a.size();i++){
+    if(a[i]>b[i]){
+    c++;
+    }
+    
+     if(b[i]>a[i]){
+    d++;
+    }
+  
+   
 }
-return sum;
+res.push_back(c);
+  res.push_back(d);
+
+return res;
 }
 
 int main()
 {
-    FILE* fptr = fopen(getenv("OUTPUT_PATH"), "w");
+    ofstream fout(getenv("OUTPUT_PATH"));
 
-    int ar_count = parse_int(ltrim(rtrim(readline())));
+    string a_temp_temp;
+    getline(cin, a_temp_temp);
 
-    char** ar_temp = split_string(rtrim(readline()));
+    vector<string> a_temp = split(rtrim(a_temp_temp));
 
-    int* ar = malloc(ar_count * sizeof(int));
+    vector<int> a(3);
 
-    for (int i = 0; i < ar_count; i++) {
-        int ar_item = parse_int(*(ar_temp + i));
+    for (int i = 0; i < 3; i++) {
+        int a_item = stoi(a_temp[i]);
 
-        *(ar + i) = ar_item;
+        a[i] = a_item;
     }
 
-    int result = simpleArraySum(ar_count, ar);
+    string b_temp_temp;
+    getline(cin, b_temp_temp);
 
-    fprintf(fptr, "%d\n", result);
+    vector<string> b_temp = split(rtrim(b_temp_temp));
 
-    fclose(fptr);
+    vector<int> b(3);
+
+    for (int i = 0; i < 3; i++) {
+        int b_item = stoi(b_temp[i]);
+
+        b[i] = b_item;
+    }
+
+    vector<int> result = compareTriplets(a, b);
+
+    for (size_t i = 0; i < result.size(); i++) {
+        fout << result[i];
+
+        if (i != result.size() - 1) {
+            fout << " ";
+        }
+    }
+
+    fout << "\n";
+
+    fout.close();
 
     return 0;
 }
 
-char* readline() {
-    size_t alloc_length = 1024;
-    size_t data_length = 0;
+string ltrim(const string &str) {
+    string s(str);
 
-    char* data = malloc(alloc_length);
+    s.erase(
+        s.begin(),
+        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
+    );
 
-    while (true) {
-        char* cursor = data + data_length;
-        char* line = fgets(cursor, alloc_length - data_length, stdin);
-
-        if (!line) {
-            break;
-        }
-
-        data_length += strlen(cursor);
-
-        if (data_length < alloc_length - 1 || data[data_length - 1] == '\n') {
-            break;
-        }
-
-        alloc_length <<= 1;
-
-        data = realloc(data, alloc_length);
-
-        if (!data) {
-            data = '\0';
-
-            break;
-        }
-    }
-
-    if (data[data_length - 1] == '\n') {
-        data[data_length - 1] = '\0';
-
-        data = realloc(data, data_length);
-
-        if (!data) {
-            data = '\0';
-        }
-    } else {
-        data = realloc(data, data_length + 1);
-
-        if (!data) {
-            data = '\0';
-        } else {
-            data[data_length] = '\0';
-        }
-    }
-
-    return data;
+    return s;
 }
 
-char* ltrim(char* str) {
-    if (!str) {
-        return '\0';
-    }
+string rtrim(const string &str) {
+    string s(str);
 
-    if (!*str) {
-        return str;
-    }
+    s.erase(
+        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
+        s.end()
+    );
 
-    while (*str != '\0' && isspace(*str)) {
-        str++;
-    }
-
-    return str;
+    return s;
 }
 
-char* rtrim(char* str) {
-    if (!str) {
-        return '\0';
+vector<string> split(const string &str) {
+    vector<string> tokens;
+
+    string::size_type start = 0;
+    string::size_type end = 0;
+
+    while ((end = str.find(" ", start)) != string::npos) {
+        tokens.push_back(str.substr(start, end - start));
+
+        start = end + 1;
     }
 
-    if (!*str) {
-        return str;
-    }
+    tokens.push_back(str.substr(start));
 
-    char* end = str + strlen(str) - 1;
-
-    while (end >= str && isspace(*end)) {
-        end--;
-    }
-
-    *(end + 1) = '\0';
-
-    return str;
-}
-
-char** split_string(char* str) {
-    char** splits = NULL;
-    char* token = strtok(str, " ");
-
-    int spaces = 0;
-
-    while (token) {
-        splits = realloc(splits, sizeof(char*) * ++spaces);
-
-        if (!splits) {
-            return splits;
-        }
-
-        splits[spaces - 1] = token;
-
-        token = strtok(NULL, " ");
-    }
-
-    return splits;
-}
-
-int parse_int(char* str) {
-    char* endptr;
-    int value = strtol(str, &endptr, 10);
-
-    if (endptr == str || *endptr != '\0') {
-        exit(EXIT_FAILURE);
-    }
-
-    return value;
+    return tokens;
 }
 
 ```
